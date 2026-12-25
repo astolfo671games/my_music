@@ -1,0 +1,1 @@
+echo -e "main(){for($4 t=0;t<$1;t++)putchar((char)("$(cat i)"));}">0.c&&gcc 0.c -o 0&&clear&&echo -e RIFFxxxxWAVEfmt \\x10\\x00\\x00\\x00\\x01\\x00\\x01\\x00\\x$3\\x$2\\x00\\x00\\x$3\\x$2\\x00\\x00\\x01\\x00\\x08\\x00dataxxxx>o.wav&&./0>>o.wav&&rm 0.c 0
