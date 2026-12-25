@@ -1,5 +1,3 @@
-#!/bin/python3
-
 from argparse import *
 from os import listdir
 from re import search
