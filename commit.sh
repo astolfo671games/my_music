@@ -1,7 +1,7 @@
 #!/bin/bash
-
+echo -n "Input commit name:"
+read COMMIT_NAME
 git add .
-git commit -m $1
+git commit -m "$COMMIT_NAME"
 git push m main
-read -p ""
 clear
