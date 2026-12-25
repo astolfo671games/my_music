@@ -1,0 +1,20 @@
+T=t/5E3, // timer_1 (ticks every 5000-th increment)
+b=T>>7, // timer_2 (ticks every 640000-th increment)
+k=b+2&4?8:4, // drum speed control (4 - fast, 8 - slow, cycles every 5120000 steps (ssffffss), tick length = timer_1)
+S=(s,p,d=0)=>(t*2**(p+'037'[(T-d)/s%3|0]/12+((1-(T>>5&3))%2+1)/4)&128)/3, // melody generator
+N=p=>1E5*sin(T*p|0)&64, // noise generator
+
+// lead 1
+S(2,0)
++ // lead 2
+S(2,0,3)/2
++ // bass (starts @ t = 640000)
+(b&&S(0,-2))
++ // lead 3 (starts @ t = 1280000)
+(b>1&&S(.25,1)*(1-T%16/20))
++ // hi-hat (starts @ t = 1920000)
+(b>2&&.4*N(1E6)*(1-(T+k/2)%k/k))
++ // kick drum (starts @ t = 2560000)
+(b>3&&(64/(T%k)&64)
++ // snare drum (starts @ t = 2560000)
+(T&k&&.6*N(330)*(1-T%k/k)))
