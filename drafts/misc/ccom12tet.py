@@ -5,7 +5,7 @@ from re import match
 FREQ_1: float = 44100 / 256
 note_dict: dict = {"C": -9, "C#": -8, "Db": -8, "D": -7, "D#": -6, "Eb": -6,
 "E": -5, "F": -4, "F#": -3, "Gb": -3, "G": -2, "G#": -1, "Ab": -1, "A": 0,
-"A#": 1, "Bb": 1, "B": 2}
+"A#": 1, "Bb": 1, "B": 2, "0": 0}
 
 def print_err(msg: str):
     raise Exception(f"[Error] {msg}")
@@ -19,7 +19,7 @@ def argument_parser(arg_list: dict) -> Namespace:
 def get_str(root_note: str, accuracy: int, notes: str) -> str:
     A0: float = 27.5
     if (not match(r"^(\d+,)*\d+$|^\d+?-\d+$", notes) or not
-    match(r"^[A-G][#b]?\d$|^0$", root_note)):
+    match(r"^[A-G][#b]?\d$|^00$", root_note)):
         print_err("error")
 
     if "-" in notes:
@@ -27,7 +27,7 @@ def get_str(root_note: str, accuracy: int, notes: str) -> str:
         notes = ",".join([str(n) for n in range(int(r[0]), int(r[1]) + 1)])
         print(notes)
 
-    if root_note == "0":
+    if root_note == "00":
         A0 = FREQ_1
 
     n_list: list[float] = [round(A0 * 2 ** int(root_note[-1]) * 2 **
