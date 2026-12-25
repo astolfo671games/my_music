@@ -18,9 +18,14 @@ def argument_parser(arg_list: dict) -> Namespace:
     return parser.parse_args()
 
 def get_str(root_note: str, accuracy: int, notes: str) -> str:
-    if (not match(r"^(\d+,)*\d+$", notes) or not
+    if (not match(r"^(\d+,)*\d+$|^\d+?-\d+$", notes) or not
     match(r"^[A-G][#b]?\d$", root_note)):
         print_err("error")
+
+    if "-" in notes:
+        r = notes.split("-")
+        notes = ",".join([str(n) for n in range(int(r[0]), int(r[1]) + 1)])
+        print(notes)
 
     n_list: list[float] = [round(A0 * 2 ** int(root_note[-1]) * 2 **
     ((note_dict[root_note[:-1]] + int(note)) / 12) / FREQ_1 * accuracy)
@@ -40,4 +45,4 @@ if __name__ == "__main__":
     })
     s: str = get_str(args.root_note, args.accuracy, args.notes)
     print(s)
-    print([eval(f"n{s}") for n in range(len(args.notes.split(",")))])
+    print([eval(f"n{s}") for n in range(len(s.split("%")))])
