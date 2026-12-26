@@ -34,7 +34,7 @@ def get_str(root_note: str, accuracy: int, notes: str) -> str:
     ((note_dict[root_note[:-1]] + int(note)) / 12) / FREQ_1 * accuracy)
     for note in notes.split(",")]
     b: int = n_list[0]
-    n_list = [note - min(n_list) for note in n_list]
+    n_list = [note - b for note in n_list]
     a: int = max(n_list) + n_list[1] + 1
     return f"*{a}%" + "%".join([str(a * i - n_list[i])
            for i in range(len(n_list) - 1, 0, -1)]) + f"+{b}"
