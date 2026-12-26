@@ -1,3 +1,5 @@
+#python3 ccom12tet.py C0 1234 0,1,2,3,4,5
+
 from os import system
 from argparse import *
 from re import match
