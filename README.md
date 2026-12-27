@@ -1,4 +1,4 @@
-This is a collection of my bytebeat tracks. I do not use AI to make by bytebeats a I never will. Nuff said.
+This is a collection of my bytebeat tracks. I do not use AI to make my bytebeats and I never will. Nuff said.
 
 Get raw audio:
 
