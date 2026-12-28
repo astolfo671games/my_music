@@ -29,7 +29,7 @@ t<5382144?
 ((t/73728&7^7)%7^!(t>>17)?0:noise*n_vol)*(t/9>>11!=63)
 :0
 
-// fm - done, noise * n_vol - done, perc1 - done, perc2 - not c-com? wot?
+// fm - done, noise * n_vol - done, perc1 - done, perc2 - DONE!!!
 // python3 drafts/misc/ccom12tet.py G2 1536 0,2,3,5,7,8,10
 // *791%4063%3442%2729%2081%1417%684+874
 // [874, 981, 1039, 1166, 1309, 1387, 1557]
@@ -44,5 +44,9 @@ t<5382144?
 // a1: (done)
 // (t*((t/9216&63^47?t/18432&31^31?14340251>>3*(t/36864&7)&7:-(t/9216&1)+5:(t/4608&3)+1)*791%4063%3442%2729%2081%1417%684+874)/1536&t*((t/9216&63^47?t/18432&31^31?14340251>>3*(t/36864&7)&7:-(t/9216&1)+5:(t/4608&3)+1)*791%4063%3442%2729%2081%1417%684+874)/3072|(t+4608*(6240>>t/4608%16&1))/(9360>>t/4608%16&1?18:36))%256>>2
 
-
-
+/*perc2
+Bytebeat compiled successfully!
+Bytebeat is not C-compatible (first mismatch at 1248, 59 instead of 00)^Z
+*/
+// t*(2/((t/576&7)+1))&64 -> t*2/~(t/576&7)&64 THIS WORKS!
+// it didn't work originally bc of rounding errors in c or some shit
