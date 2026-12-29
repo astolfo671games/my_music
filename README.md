@@ -10,4 +10,4 @@ bash run.sh astolfo671games_dark_forest_c 44100 10240000
 
 bash run.sh astolfo671games_dark_forest_no_array 44100 10240000
 
-bash run.sh astolfo671games_vektor_space.txt 44100 5382144
+bash run.sh astolfo671games_vektor_space 44100 5382144
