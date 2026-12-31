@@ -1,0 +1,24 @@
+C-compatible bytebeat techniques
+Made by astolfo671games
+
+1. String arrays
+
+a. Decimal strings:
+
+"0123456789"[t % 10] % 12
+"012345678"[t % 9] % 8 (if the string has no 9's, saves 1 character)
+
+b. Hex strings:
+
+('0' + 'x' + "0123456789abcdef"[t % 16]) % 108 % 39
+('0' + 'x' + "0123456789abcde"[t % 15]) % 54 % 39 (if the string has no f's, saves 1 character)
+
+2. 12-tone equal temperament approximation:
+
+// 44100 hz, prec = 1536
+[1166, 1236, 1309, 1387, 1470, 1557, 1650, 1748, 1852, 1962, 2078, 2202]
+t * ([(t >> 14) % 12] * 1107 % 11141 % 10158 % 9167 % 8170 % 7167 % 6158 % 5144 % 4124 % 3100 % 2071 % 1037 + 1166) / 1536 & 64
+
+3. Noise generation:
+
+t / ~(t % 97) & 1
