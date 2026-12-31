@@ -1,0 +1,6 @@
+tempo=4096,tem_b=tempo*8,
+mins=n=>floor((n-1)*12/7)+2,
+l=[0,0,0,1,2,2,0,-2][t/tem_b&7],
+test=1257*2**(mins([0,3,,4][(t/tempo%64^t/tempo%64+1)%7]+l)/12),
+bass=1257*2**(mins(l)/12),
+(96>>test*t/9920)+(127>>bass*t/19840&63)
