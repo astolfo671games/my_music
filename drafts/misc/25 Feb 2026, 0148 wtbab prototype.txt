@@ -1,0 +1,9 @@
+// bytebeat thing (8000 hz, unsigned)
+
+(
+	t / (
+		0.284 / ( // A = 110 hz
+			1 << (t / 4000 & 3) // go up 1 octave e
+		)
+	) & 128
+) / 4 // A = 220 hz
