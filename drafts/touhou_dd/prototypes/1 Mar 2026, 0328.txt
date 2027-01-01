@@ -1,0 +1,18 @@
+/*
+Touhou 13: Stage 4 Desire Drive Cover (C-compatible)
+Samplerate: 48 KHz
+Tempo: 166.6 BPM (17280 samples per beat
+*/
+
+/*Tone generation is done using a cubic polynomial approximation of 12-TET:
+y = x * ()
+1 + ln2 / 12 * x + (ln2 / 12 * x) ^ 2 / 2 + (ln2 / 12 * x) ^ 3 / 6 =
+
+*/
+((int)(t * 0.439503 * (
+(0x801a3a5a >> (int)(t / 8640) % 8 * 4 & 15) * (
+(0x801a3a5a >> (int)(t / 8640) % 8 * 4 & 15) * (0.000032 * 
+(0x801a3a5a >> (int)(t / 8640) % 8 * 4 & 15) + 0.001668
+) + 0.057762) + 1) *
+(1 << (0x00000000 >> (int)(t / 8640) % 8 * 4 & 15) / 12)) & 32) *
+((32 - (int)(t / 540) % 16) / 16.)

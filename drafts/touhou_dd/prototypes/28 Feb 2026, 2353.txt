@@ -1,0 +1,6 @@
+/* Touhou 13: Stage 4 Desire Drive Cover (C-compatible)
+Samplerate: 48 KHz
+Tempo: 166.6 BPM (17280 samples per beat */
+
+// (int)((int)(t / 8640) % 8
+t * .439503 * 1.059463
